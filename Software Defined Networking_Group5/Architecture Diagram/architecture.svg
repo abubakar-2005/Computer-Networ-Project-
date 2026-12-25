@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Inter, Segoe UI, Ubuntu, DejaVu Sans, Arial, sans-serif">
+  <title>SDN Architecture - EE-347 Group 5</title>
+  <defs>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6d28d9"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+  <text x="40" y="62" font-size="31" font-weight="800" fill="#0f172a" text-anchor="start">SDN Architecture - Centralized Controller with Dynamic Firewall, Dijkstra Routing and Link-Failure Recovery</text>
+  <rect x="40" y="100" width="1390" height="200" rx="14" fill="#ffffff" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M40 138 V114 Q40 100 54 100 H1416 Q1430 100 1430 114 V138 Z" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="60" y="126" font-size="19" font-weight="800" fill="#c2410c" text-anchor="start" letter-spacing="1.5">APPLICATION LAYER</text>
+  <text x="1410" y="126" font-size="16" font-weight="600" fill="#334155" text-anchor="end">apps built on the controller</text>
+  <rect x="70" y="154" width="430" height="130" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="94" y="188" font-size="22" font-weight="800" fill="#c2410c" text-anchor="start">Web Dashboard</text>
+  <text x="94" y="218" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Browser, http://localhost:8080</text>
+  <text x="94" y="243" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Live topology, path, firewall, stats</text>
+  <text x="94" y="268" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Polls the REST API every 2 s</text>
+  <rect x="520" y="154" width="430" height="130" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="544" y="188" font-size="22" font-weight="800" fill="#c2410c" text-anchor="start">Dynamic Firewall</text>
+  <text x="544" y="218" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Block host / block host pair</text>
+  <text x="544" y="243" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">DROP rules, priority 100</text>
+  <text x="544" y="268" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Installed on every switch at runtime</text>
+  <rect x="970" y="154" width="430" height="130" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="994" y="188" font-size="22" font-weight="800" fill="#c2410c" text-anchor="start">Monitoring &amp; Stats</text>
+  <text x="994" y="218" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Flow + Port stats every 3 s</text>
+  <text x="994" y="243" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Totals and per-switch counters</text>
+  <text x="994" y="268" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">Event log: links, hosts, firewall</text>
+  <line x1="250" y1="306" x2="250" y2="374" stroke="#c2410c" stroke-width="4" marker-end="url(#arrOrange)"/>
+  <text x="236" y="336" font-size="16" font-weight="700" fill="#c2410c" text-anchor="end">HTTP request</text>
+  <line x1="1220" y1="374" x2="1220" y2="306" stroke="#c2410c" stroke-width="4" marker-end="url(#arrOrange)"/>
+  <text x="1234" y="346" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">JSON response</text>
+  <rect x="325" y="307" width="820" height="66" rx="33" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+  <text x="735" y="334" font-size="19" font-weight="800" fill="#c2410c" text-anchor="middle">Northbound API - REST (JSON over HTTP, port 8080)</text>
+  <text x="735" y="359" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">/topology · /stats · /events · /path · /firewall/*</text>
+  <rect x="40" y="380" width="1390" height="240" rx="14" fill="#ffffff" stroke="#6d28d9" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M40 418 V394 Q40 380 54 380 H1416 Q1430 380 1430 394 V418 Z" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="60" y="406" font-size="19" font-weight="800" fill="#6d28d9" text-anchor="start" letter-spacing="1.5">CONTROL LAYER</text>
+  <text x="1410" y="406" font-size="16" font-weight="600" fill="#334155" text-anchor="end">ryu-manager --observe-links sdn_controller.py</text>
+  <rect x="60" y="430" width="1350" height="176" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/>
+  <text x="80" y="462" font-size="22" font-weight="800" fill="#6d28d9" text-anchor="start">Ryu SDN Controller (Python, OpenFlow 1.3)</text>
+  <text x="1390" y="462" font-size="16" font-weight="600" fill="#334155" text-anchor="end">one central brain for all 4 switches</text>
+  <rect x="80" y="478" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="96" y="502" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Topology Discovery (LLDP)</text>
+  <text x="96" y="524" font-size="16" font-weight="500" fill="#334155" text-anchor="start">switches + links, networkx graph</text>
+  <rect x="525" y="478" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="541" y="502" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">MAC Learning / Host Tracking (Packet-In)</text>
+  <text x="541" y="524" font-size="16" font-weight="500" fill="#334155" text-anchor="start">host MAC -&gt; (switch, port)</text>
+  <rect x="970" y="478" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="986" y="502" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Proxy ARP (loop-free)</text>
+  <text x="986" y="524" font-size="16" font-weight="500" fill="#334155" text-anchor="start">replies from ARP table; floods host ports only</text>
+  <rect x="80" y="542" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="96" y="566" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Dijkstra Shortest Path (networkx)</text>
+  <text x="96" y="588" font-size="16" font-weight="500" fill="#334155" text-anchor="start">per-pair flows, priority 10, idle 30 s</text>
+  <rect x="525" y="542" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="541" y="566" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Link-Failure Detection &amp; Rerouting</text>
+  <text x="541" y="588" font-size="16" font-weight="500" fill="#334155" text-anchor="start">link down -&gt; delete path flows, recompute</text>
+  <rect x="970" y="542" width="430" height="56" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="986" y="566" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Firewall Engine</text>
+  <text x="986" y="588" font-size="16" font-weight="500" fill="#334155" text-anchor="start" textLength="396" lengthAdjust="spacing">DROP rules (priority 100); blocked hosts skipped in floods</text>
+  <circle cx="482" cy="570" r="15" fill="#6d28d9"/>
+  <text x="482" y="576" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+  <line x1="250" y1="694" x2="250" y2="626" stroke="#6d28d9" stroke-width="4" marker-end="url(#arrPurple)" stroke-dasharray="10 6"/>
+  <circle cx="212" cy="650" r="15" fill="#6d28d9"/>
+  <text x="212" y="656" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+  <text x="192" y="656" font-size="17" font-weight="800" fill="#6d28d9" text-anchor="end">Packet-In</text>
+  <line x1="1220" y1="626" x2="1220" y2="694" stroke="#6d28d9" stroke-width="4" marker-end="url(#arrPurple)" stroke-dasharray="10 6"/>
+  <circle cx="1258" cy="646" r="15" fill="#6d28d9"/>
+  <text x="1258" y="652" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+  <text x="1280" y="652" font-size="17" font-weight="800" fill="#6d28d9" text-anchor="start">Flow-Mod</text>
+  <circle cx="1258" cy="680" r="15" fill="#6d28d9"/>
+  <text x="1258" y="686" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+  <text x="1280" y="686" font-size="17" font-weight="800" fill="#6d28d9" text-anchor="start">Packet-Out</text>
+  <rect x="325" y="627" width="820" height="66" rx="33" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="735" y="654" font-size="19" font-weight="800" fill="#6d28d9" text-anchor="middle">Southbound API - OpenFlow 1.3 (TCP 6653)</text>
+  <text x="735" y="679" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle">Packet-In · Packet-Out · Flow-Mod · Port-Status · Multipart (stats) · LLDP</text>
+  <rect x="40" y="700" width="1390" height="330" rx="14" fill="#ffffff" stroke="#1e3a8a" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M40 738 V714 Q40 700 54 700 H1416 Q1430 700 1430 714 V738 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="60" y="726" font-size="19" font-weight="800" fill="#1e3a8a" text-anchor="start" letter-spacing="1.5">DATA / INFRASTRUCTURE LAYER</text>
+  <text x="1410" y="726" font-size="16" font-weight="600" fill="#334155" text-anchor="end">Mininet + Open vSwitch   |   4 OVS switches (fail-mode secure)   |   16 hosts 10.0.0.1-16/24</text>
+  <line x1="500" y1="806" x2="570" y2="806" stroke="#15803d" stroke-width="4"/>
+  <rect x="80" y="751" width="420" height="110" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <rect x="124" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="131" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="140" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h1</text>
+  <text x="140" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.1</text>
+  <rect x="224" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="231" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="240" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h2</text>
+  <text x="240" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.2</text>
+  <rect x="324" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="331" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="340" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h3</text>
+  <text x="340" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.3</text>
+  <rect x="424" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="431" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="440" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h4</text>
+  <text x="440" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.4</text>
+  <line x1="500" y1="966" x2="570" y2="966" stroke="#15803d" stroke-width="4"/>
+  <rect x="80" y="911" width="420" height="110" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <rect x="124" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="131" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="140" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h13</text>
+  <text x="140" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.13</text>
+  <rect x="224" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="231" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="240" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h14</text>
+  <text x="240" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.14</text>
+  <rect x="324" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="331" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="340" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h15</text>
+  <text x="340" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.15</text>
+  <rect x="424" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="431" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="440" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h16</text>
+  <text x="440" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.16</text>
+  <line x1="980" y1="806" x2="910" y2="806" stroke="#15803d" stroke-width="4"/>
+  <rect x="980" y="751" width="420" height="110" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <rect x="1024" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1031" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1040" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h5</text>
+  <text x="1040" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.5</text>
+  <rect x="1124" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1131" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1140" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h6</text>
+  <text x="1140" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.6</text>
+  <rect x="1224" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1231" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1240" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h7</text>
+  <text x="1240" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.7</text>
+  <rect x="1324" y="763" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1331" y="788" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1340" y="817" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h8</text>
+  <text x="1340" y="843" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.8</text>
+  <line x1="980" y1="966" x2="910" y2="966" stroke="#15803d" stroke-width="4"/>
+  <rect x="980" y="911" width="420" height="110" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <rect x="1024" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1031" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1040" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h9</text>
+  <text x="1040" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.9</text>
+  <rect x="1124" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1131" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1140" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h10</text>
+  <text x="1140" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.10</text>
+  <rect x="1224" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1231" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1240" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h11</text>
+  <text x="1240" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.11</text>
+  <rect x="1324" y="923" width="32" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="1331" y="948" width="18" height="4" rx="2" fill="#15803d"/>
+  <text x="1340" y="977" font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">h12</text>
+  <text x="1340" y="1003" font-size="16" font-weight="600" fill="#334155" text-anchor="middle" font-family="JetBrains Mono, Ubuntu Mono, DejaVu Sans Mono, monospace">10.0.0.12</text>
+  <line x1="640" y1="806" x2="840" y2="806" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="840" y1="806" x2="840" y2="966" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="840" y1="966" x2="640" y2="966" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="640" y1="966" x2="640" y2="806" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="640" y1="806" x2="840" y2="966" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <rect x="670" y="872" width="140" height="30" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="740" y="893" font-size="16" font-weight="700" fill="#15803d" text-anchor="middle">redundant paths</text>
+  <rect x="570" y="776" width="140" height="60" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M588 798h26m-6 -6l6 6-6 6 M614 816h-26m6 -6l-6 6 6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="662" y="804" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">S1</text>
+  <text x="662" y="826" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">OVS</text>
+  <rect x="770" y="776" width="140" height="60" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M788 798h26m-6 -6l6 6-6 6 M814 816h-26m6 -6l-6 6 6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="862" y="804" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">S2</text>
+  <text x="862" y="826" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">OVS</text>
+  <rect x="770" y="936" width="140" height="60" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M788 958h26m-6 -6l6 6-6 6 M814 976h-26m6 -6l-6 6 6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="862" y="964" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">S3</text>
+  <text x="862" y="986" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">OVS</text>
+  <rect x="570" y="936" width="140" height="60" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M588 958h26m-6 -6l6 6-6 6 M614 976h-26m6 -6l-6 6 6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="662" y="964" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">S4</text>
+  <text x="662" y="986" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">OVS</text>
+  <rect x="1460" y="100" width="420" height="930" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1484" y="138" font-size="23" font-weight="800" fill="#0f172a" text-anchor="start">Packet Lifecycle</text>
+  <text x="1484" y="164" font-size="16" font-weight="500" fill="#334155" text-anchor="start">reactive forwarding, first packet of a flow</text>
+  <circle cx="1500" cy="204" r="15" fill="#6d28d9"/>
+  <text x="1500" y="210" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+  <text x="1528" y="210" font-size="17" font-weight="600" fill="#0f172a" text-anchor="start">First packet matches only the</text>
+  <text x="1528" y="233" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">table-miss rule (priority 0)</text>
+  <text x="1528" y="256" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">-&gt; Packet-In to the controller</text>
+  <circle cx="1500" cy="295" r="15" fill="#6d28d9"/>
+  <text x="1500" y="301" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+  <text x="1528" y="301" font-size="17" font-weight="600" fill="#0f172a" text-anchor="start">Controller learns the host, checks</text>
+  <text x="1528" y="324" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">the firewall, runs Dijkstra on</text>
+  <text x="1528" y="347" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">the switch graph (networkx)</text>
+  <circle cx="1500" cy="386" r="15" fill="#6d28d9"/>
+  <text x="1500" y="392" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+  <text x="1528" y="392" font-size="17" font-weight="600" fill="#0f172a" text-anchor="start">Flow-Mod installs src/dst MAC</text>
+  <text x="1528" y="415" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">rules (priority 10, idle 30 s)</text>
+  <text x="1528" y="438" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">on every switch on the path</text>
+  <circle cx="1500" cy="477" r="15" fill="#6d28d9"/>
+  <text x="1500" y="483" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+  <text x="1528" y="483" font-size="17" font-weight="600" fill="#0f172a" text-anchor="start">Packet-Out sends that first</text>
+  <text x="1528" y="506" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">packet out of the right port</text>
+  <circle cx="1500" cy="545" r="15" fill="#15803d"/>
+  <text x="1500" y="551" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+  <text x="1528" y="551" font-size="17" font-weight="600" fill="#0f172a" text-anchor="start">Next packets match the rules and</text>
+  <text x="1528" y="574" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">are forwarded by the switches</text>
+  <text x="1528" y="597" font-size="17" font-weight="500" fill="#0f172a" text-anchor="start">directly, no controller needed</text>
+  <rect x="1480" y="638" width="380" height="112" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="1498" y="666" font-size="18" font-weight="800" fill="#b91c1c" text-anchor="start">Link failure recovery</text>
+  <text x="1498" y="692" font-size="16" font-weight="500" fill="#0f172a" text-anchor="start">Port-Status / LLDP detect link down</text>
+  <text x="1498" y="714" font-size="16" font-weight="500" fill="#0f172a" text-anchor="start">-&gt; path flows (cookie 0x10) deleted</text>
+  <text x="1498" y="736" font-size="16" font-weight="500" fill="#0f172a" text-anchor="start">-&gt; next packet takes the new path</text>
+  <text x="1484" y="784" font-size="20" font-weight="800" fill="#0f172a" text-anchor="start">Legend</text>
+  <rect x="1486" y="806" width="34" height="22" rx="5" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="1534" y="823" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">Controller (control plane)</text>
+  <rect x="1486" y="838" width="34" height="22" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="1534" y="855" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">OpenFlow switch (OVS)</text>
+  <rect x="1486" y="870" width="34" height="22" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1534" y="887" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">Host (h1-h16)</text>
+  <rect x="1486" y="902" width="34" height="22" rx="5" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="1534" y="919" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">Application / management</text>
+  <line x1="1486" y1="945" x2="1520" y2="945" stroke="#15803d" stroke-width="5"/>
+  <text x="1534" y="951" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">Data link</text>
+  <line x1="1486" y1="977" x2="1520" y2="977" stroke="#6d28d9" stroke-width="5" stroke-dasharray="9 5"/>
+  <text x="1534" y="983" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">OpenFlow channel (southbound)</text>
+  <line x1="1486" y1="1009" x2="1520" y2="1009" stroke="#c2410c" stroke-width="5"/>
+  <text x="1534" y="1015" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">REST / HTTP (northbound)</text>
+  <text x="1880" y="1064" font-size="16" font-weight="600" fill="#334155" text-anchor="end">Ryu 4.34  |  OpenFlow 1.3  |  Mininet  |  Open vSwitch  |  networkx</text>
+</svg>

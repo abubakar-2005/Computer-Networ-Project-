@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">  <!-- no favicon request (keeps the console clean) -->
+  <title>SDN Controller Dashboard - EE-347 Group 5</title>
+  <!-- Served by the Ryu controller itself: GET /dashboard/style.css and /dashboard/app.js -->
+  <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="topbar">
+  <h1>Software-Defined Networking (SDN) Controller with Dynamic Firewall, Dijkstra Routing and Link-Failure Recovery</h1>
+</header>
+
+<!-- ===================== STAT CARDS ===================== -->
+<section class="kpis" aria-label="Network statistics">
+  <div class="kpi"><span class="kpi-label">Switches</span><span class="kpi-value" id="kSwitches">-</span><span class="kpi-sub">OpenFlow 1.3 datapaths</span></div>
+  <div class="kpi"><span class="kpi-label">Hosts discovered</span><span class="kpi-value" id="kHosts">-</span><span class="kpi-sub">learned via packet-in</span></div>
+  <div class="kpi"><span class="kpi-label">Links up</span><span class="kpi-value" id="kLinks">-</span><span class="kpi-sub">LLDP discovery</span></div>
+  <div class="kpi"><span class="kpi-label">Flow rules</span><span class="kpi-value" id="kFlows">-</span><span class="kpi-sub">across all switches</span></div>
+  <div class="kpi"><span class="kpi-label">Packets switched</span><span class="kpi-value" id="kPkts">-</span><span class="kpi-sub">total TX on switch ports</span></div>
+  <div class="kpi accent"><span class="kpi-label">Traffic rate</span><span class="kpi-value" id="kRate">-</span><span class="kpi-sub">packets / second</span></div>
+  <div class="kpi"><span class="kpi-label">Dropped by firewall</span><span class="kpi-value" id="kDropped">-</span><span class="kpi-sub">switch + controller</span></div>
+  <div class="kpi"><span class="kpi-label">Firewall rules</span><span class="kpi-value" id="kRules">-</span><span class="kpi-sub">active block rules</span></div>
+</section>
+
+<!-- ===================== MAIN GRID ===================== -->
+<main class="grid">
+
+  <!-- Live topology diagram -->
+  <section class="panel topo-panel">
+    <div class="panel-head">
+      <h2>Live Network Topology</h2>
+      <div class="legend" aria-label="Legend">
+        <span><i class="lg lg-up"></i>Link up</span>
+        <span><i class="lg lg-down"></i>Link down</span>
+        <span><i class="lg lg-ctrl"></i>Control channel</span>
+        <span><i class="lg-dot active"></i>Active host</span>
+        <span><i class="lg-dot blocked"></i>Blocked</span>
+        <span><i class="lg-dot unknown"></i>Not discovered</span>
+        <span><i class="lg lg-path"></i>Shortest path</span>
+      </div>
+    </div>
+    <div class="topo-wrap">
+      <svg id="topology" viewBox="0 0 1500 620" preserveAspectRatio="xMidYMid meet" role="img"
+           aria-label="Network topology diagram"></svg>
+      <p class="hint">Click a host to block / unblock it</p>
+    </div>
+  </section>
+
+  <!-- Right column: path + firewall + events -->
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><h2>Shortest Path (Dijkstra)</h2><span class="tag" id="pathTag">idle</span></div>
+      <div class="form-row">
+        <label>Source<select id="pathSrc"></select></label>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <label>Destination<select id="pathDst"></select></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnPath">Show path</button>
+        <button class="btn ghost" id="btnClearPath">Clear</button>
+      </div>
+      <div class="path-result" id="pathResult">Pick two hosts to trace the route the controller installs.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Dynamic Firewall</h2><span class="tag" id="fwTag">0 rules</span></div>
+      <div class="fw-block">
+        <span class="fw-label">Host</span>
+        <select id="fwHost" aria-label="Host to block"></select>
+        <button class="btn danger" id="btnBlockHost">Block</button>
+        <button class="btn ghost" id="btnUnblockHost">Unblock</button>
+      </div>
+      <div class="fw-block">
+        <span class="fw-label">Pair</span>
+        <select id="fwPairA" aria-label="First host"></select>
+        <select id="fwPairB" aria-label="Second host"></select>
+        <button class="btn danger" id="btnBlockPair">Block</button>
+        <button class="btn ghost" id="btnUnblockPair">Unblock</button>
+      </div>
+      <ul class="rules" id="fwRules"></ul>
+    </section>
+
+    <section class="panel events-panel">
+      <div class="panel-head"><h2>Event Log</h2><span class="tag" id="evTag">0</span></div>
+      <ul class="events" id="eventList" aria-live="polite"></ul>
+    </section>
+  </aside>
+
+  <!-- Bottom row: Mininet console + switch table -->
+  <section class="panel console-panel">
+    <div class="panel-head">
+      <h2>Mininet Console</h2>
+      <div class="head-actions">
+        <span class="tag" id="consoleTag">connecting&hellip;</span>
+        <button class="btn ghost btn-small" id="btnTermClear" type="button">Clear</button>
+        <button class="btn primary btn-small" id="btnTermExpand" type="button" aria-expanded="false">Expand</button>
+      </div>
+    </div>
+    <div class="quick" id="quickCmds" aria-label="Quick commands"></div>
+    <div class="terminal">
+      <pre class="term-out" id="termOut" aria-live="polite"></pre>
+      <form class="term-line" id="termForm" autocomplete="off">
+        <label class="prompt" for="termInput">mininet&gt;</label>
+        <input id="termInput" spellcheck="false" placeholder="type a command, e.g. help">
+      </form>
+    </div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="panel-head"><h2>Per-Switch Statistics</h2></div>
+    <div class="table-wrap">
+      <table class="sw-table">
+        <thead>
+          <tr><th>Switch</th><th>Status</th><th>Flows</th><th>Path flows</th><th>FW rules</th>
+              <th>RX pkts</th><th>TX pkts</th><th>RX bytes</th><th>TX bytes</th></tr>
+        </thead>
+        <tbody id="swTable"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+
+<!-- floating UI -->
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<script src="/dashboard/app.js"></script>
+</body>
+</html>
